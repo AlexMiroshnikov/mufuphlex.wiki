@@ -1,0 +1,2 @@
+# mufuphlex
+mufuphlex (**Mu**lti**fu**nctional **PH**P library by A**lex**) contains misc PHP stuff which often turned (and turns) to be useful for me (and not only for me) in any PHP project regardless on the project's original purpose.
