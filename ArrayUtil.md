@@ -1,6 +1,6 @@
 # <code>ArrayUtil</code> class
 ## <code>cutBy*()</code> functions
-If you need to remove particular elements from an array by elements' keys, `cutByWhitelist(array $array, array $map)` and `cutByBlacklist(array $array, array $map)` can be very useful. `cutByWhitelist()` leaves in `$array` only elements which are listed in the `$map` and `cutByBlacklist()` - just in opposite - removes from `$array` elements listed in `$map`. Moreover, these functions can not only remove, but also modify `$array`'s members via callbacks - smth like an extended version of standard PHP function `array_walk()`.
+If you need to remove particular elements from an array by elements' keys, `cutByWhitelist(array $array, array $map)` and `cutByBlacklist(array $array, array $map)` can be very useful. `cutByWhitelist()` **leaves** in `$array` only elements which are listed in the `$map` and `cutByBlacklist()` - just in opposite - **removes** from `$array` elements listed in `$map`. Moreover, these functions can not only remove, but also modify `$array`'s members via callbacks - smth like an extended version of standard PHP function `array_walk()`.
 
 **How to use it?**
 
@@ -73,7 +73,7 @@ $map = [
 <li>Leave/remove only elements in/from `array.errors.logic`:
 <pre>
 $map = [
-	'errors => [
+	'errors' => [
 		'logic' => true
 	]
 ];
@@ -82,11 +82,22 @@ $map = [
 <li>Leave/remove only elements with key `0` from `array.errors.form.field *.*`:
 <pre>
 $map = [
-	'errors => [
+	'errors' => [
 		'form' => [
 			'field \d+' => [
 				0 => true
 			]
+		]
+	]
+];
+</pre>
+</li>
+<li>Leave/remove elements in/from `array.result.*` with keys `param 3` and/or modify these elements' values by adding 5:
+<pre>
+$map = [
+	'result' => [
+		'/.+/' => [
+			'param 3' => function($arg){ return $arg+=5; }
 		]
 	]
 ];
