@@ -62,20 +62,25 @@ $array = [
 </pre>
 <ol>
 <li>Leave/remove elements in/from `array.result*` with keys containing only `one` or only `another`:
+<pre>
 $map = [
 	'result' => [
 		'/^(?:one|another)$/' => true
 	]
 ];
+</pre>
 </li>
 <li>Leave/remove only elements in/from `array.errors.logic`:
+<pre>
 $map = [
 	'errors => [
 		'logic' => true
 	]
 ];
+</pre>
 </li>
 <li>Leave/remove only elements with key `0` from `array.errors.form.field *.*`:
+<pre>
 $map = [
 	'errors => [
 		'form' => [
@@ -85,5 +90,6 @@ $map = [
 		]
 	]
 ];
+</pre>
 </li>
 </ol>
