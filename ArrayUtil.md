@@ -1,6 +1,6 @@
 # <code>ArrayUtil</code> class
 ## <code>cutBy*()</code> functions
-If you need to remove particular elements from an array by elements' keys, `cutByWhitelist(array $array, array $map)` and `cutByBlacklist(array $array, array $map)` can be very useful. `cutByWhitelist()` leaves in `$array` only elements which are listed in the `$map` and `cutByBlacklist()` - just in opposite - removes from `$array` elements listed in `$map`. Moreover, these functions can not only remove, but also modify `$array`'s members via callbacks - smth like an extended version of standard PHP function `array_walk`.
+If you need to remove particular elements from an array by elements' keys, `cutByWhitelist(array $array, array $map)` and `cutByBlacklist(array $array, array $map)` can be very useful. `cutByWhitelist()` leaves in `$array` only elements which are listed in the `$map` and `cutByBlacklist()` - just in opposite - removes from `$array` elements listed in `$map`. Moreover, these functions can not only remove, but also modify `$array`'s members via callbacks - smth like an extended version of standard PHP function `array_walk()`.
 
 **How to use it?**
 
@@ -44,6 +44,46 @@ $array = [
 	0 => [
 		0 => 'item 1',
 		1 => 'item 2'
-	]
+	],
+	1 => [
+		0 => 'item 3',
+		1 => 'item 4'
+	],
+	'123 - numeric containing' => [
+		0 => 'item 5',
+		1 => 'item 6'
+	],
+	'not numeric containing' => [
+		0 => 'item 5',
+		1 => 'item 6'
+	],
+
 ];
 </pre>
+<ol>
+<li>Leave/remove elements in/from `array.result*` with keys containing only `one` or only `another`:
+$map = [
+	'result' => [
+		'/^(?:one|another)$/' => true
+	]
+];
+</li>
+<li>Leave/remove only elements in/from `array.errors.logic`:
+$map = [
+	'errors => [
+		'logic' => true
+	]
+];
+</li>
+<li>Leave/remove only elements with key `0` from `array.errors.form.field *.*`:
+$map = [
+	'errors => [
+		'form' => [
+			'field \d+' => [
+				0 => true
+			]
+		]
+	]
+];
+</li>
+</ol>
