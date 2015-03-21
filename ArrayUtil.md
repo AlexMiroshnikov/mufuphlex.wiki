@@ -1,3 +1,49 @@
 # <code>ArrayUtil</code> class
 ## <code>cutBy*()</code> functions
 If you need to remove particular elements from an array by elements' keys, `cutByWhitelist(array $array, array $map)` and `cutByBlacklist(array $array, array $map)` can be very useful. `cutByWhitelist()` leaves in `$array` only elements which are listed in the `$map` and `cutByBlacklist()` - just in opposite - removes from `$array` elements listed in `$map`. Moreover, these functions can not only remove, but also modify `$array`'s members via callbacks - smth like an extended version of standard PHP function `array_walk`.
+
+**How to use it?**
+
+Let's consider the following sample array:
+
+<pre>
+$array = [
+	'result' => [
+		'one' => [
+			'param 1' => 1,
+			'param 2' => 2,
+			'param 3' => 3,
+		],
+		'another' => [
+			'param 1' => 4,
+			'param 2' => 5,
+			'param 3' => 6,
+		],
+		'another one' => [
+			'param 1' => 7,
+			'param 2' => 8,
+			'param 3' => 9,
+		]
+	],
+	'errors' => [
+		'form' => [
+			'field 1' => [
+				0 => 'error 1',
+				1 => 'error 2'
+			],
+			'field 2' => [
+				0 => 'error 3',
+				1 => 'error 4 '
+			]
+		],
+		'logic' => [
+			0 => 'logic error 1',
+			1 => 'logic error 2'
+		]
+	],
+	0 => [
+		0 => 'item 1',
+		1 => 'item 2'
+	]
+];
+</pre>
