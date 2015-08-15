@@ -1,0 +1,1 @@
+This util provides some shortcuts for interaction with `redis` via https://github.com/phpredis/phpredis , so this lib is required for the util.
